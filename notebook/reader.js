@@ -1,7 +1,8 @@
 'use strict';
 
 (() => {
-  const picker = document.querySelector('#keyfile');
+  const form = document.querySelector('#unlock');
+  const password = document.querySelector('#password');
   const open = document.querySelector('#open');
   const feedback = document.querySelector('#feedback');
   const reader = document.querySelector('#reader');
@@ -117,32 +118,58 @@
       event.returnValue = true;
     }
   });
+  window.addEventListener('pagehide', () => {
+    password.value = '';
+    reader.hidden = true;
+  });
   window.addEventListener('pageshow', event => {
-    if (event.persisted && !reader.hidden) location.reload();
+    if (event.persisted) location.reload();
   });
 
-  open.onclick = () => picker.click();
-  picker.onchange = async () => {
-    const file = picker.files[0];
-    picker.value = '';
-    if (!file) return;
-    open.disabled = true;
+  async function unlockKey(secret) {
+    // v1 contains a 16-byte salt, 12-byte IV and authenticated 32-byte key.
+    const bytes = fromBase64(form.dataset.unlock);
+    if (bytes.length !== 76) throw Error('Invalid password data');
+    const input = await crypto.subtle.importKey('raw', secret, 'PBKDF2', false, ['deriveKey']);
+    const wrappingKey = await crypto.subtle.deriveKey({
+      name: 'PBKDF2', hash: 'SHA-256', salt: bytes.subarray(0, 16), iterations: 1200000
+    }, input, {name: 'AES-GCM', length: 256}, false, ['unwrapKey']);
+    return crypto.subtle.unwrapKey('raw', bytes.subarray(28), wrappingKey, {
+      name: 'AES-GCM', iv: bytes.subarray(16, 28),
+      additionalData: encoder.encode('vision-notebook:unlock:v1')
+    }, 'AES-GCM', false, ['decrypt', 'encrypt']);
+  }
+
+  if (!globalThis.crypto?.subtle || !form.dataset.unlock) {
+    password.disabled = open.disabled = true;
+    feedback.textContent = !form.dataset.unlock
+      ? 'Password setup is pending on this copy of the notebook.'
+      : 'Open this page over HTTPS in a browser that supports Web Crypto.';
+    return;
+  }
+
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (open.disabled || !password.value) return;
+    const secret = encoder.encode(password.value.normalize('NFC'));
+    password.value = '';
+    password.disabled = open.disabled = true;
     feedback.className = '';
     feedback.textContent = 'Opening notebook…';
-    let verified = false;
+    let key;
     try {
-      if (!globalThis.crypto?.subtle) throw Error('Web Crypto unavailable');
-      if (file.size !== 32) throw Error('Wrong key length');
-      const key = await crypto.subtle.importKey('raw', await file.arrayBuffer(), 'AES-GCM', false, ['decrypt', 'encrypt']);
+      key = await unlockKey(secret);
       const text = await decrypt(key, fromBase64(sealedNotebook), bundleKey);
-      verified = true;
       await showNotebook(JSON.parse(text), key);
     } catch {
       feedback.className = 'error';
-      feedback.textContent = verified
+      feedback.textContent = key
         ? 'The notebook could not start. Reload the page and try again.'
-        : 'Could not unlock. Check your key file and use an up-to-date browser.';
-      open.disabled = verified;
+        : 'Could not unlock. Check your password and try again.';
+      password.disabled = open.disabled = Boolean(key);
+      if (!key) password.focus();
+    } finally {
+      secret.fill(0);
     }
   };
 })();
