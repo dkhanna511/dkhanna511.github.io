@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SportMamba | Dheeraj Khanna</title>
+  <meta name="description" content="Tracking players through sharp turns and occlusions in team sports.">
+  <link rel="canonical" href="https://dkhanna511.github.io/sportmamba-details.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dkhanna511.github.io/sportmamba-details.html">
+  <meta property="og:title" content="SportMamba | Dheeraj Khanna">
+  <meta property="og:description" content="Tracking players through sharp turns and occlusions in team sports.">
+  <meta property="og:image" content="https://dkhanna511.github.io/assets/img/harbour.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/mark.svg">
+  <link rel="apple-touch-icon" href="assets/img/profile_photo_website.jpeg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="mark" href="index.html" aria-label="Dheeraj Khanna home"><img src="assets/img/mark.svg" alt="" width="48" height="40"></a>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#portfolio" aria-current="page">Projects</a>
+        <a href="index.html#publications">Research</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button id="theme" aria-label="Use light theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+        <a href="assets/Dheeraj_Khanna_Resume.pdf" class="button outline" target="_blank" rel="noopener">Résumé <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article>
+      <a href="index.html#portfolio" class="back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Projects</a>
+      <div class="role">CVPR Workshops · 2025</div>
+      <h1>SportMamba</h1>
+      <p class="lead">Tracking players through sharp turns and occlusions in team sports.</p>
+      <div class="story">
+        <div class="gallery">
+          <a href="assets/img/portfolio/pitch.svg" aria-label="Open full image"><img src="assets/img/portfolio/pitch.svg" alt="Illustration of player trajectories on a football pitch"></a>
+          <small>Illustration of player tracks on a soccer field</small>
+        </div>
+        <div class="copy">
+          <div class="links"><a href="https://arxiv.org/abs/2506.03335" target="_blank" rel="noopener">Read the paper <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="https://cvpr.thecvf.com/virtual/2025/35511" target="_blank" rel="noopener">CVPR workshop <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+          <h2>The problem</h2>
+          <p>A player can turn, sprint or disappear behind a teammate between frames. A tracker has to decide whether a new detection belongs to a player it has already seen.</p>
+          <h2>Predicting motion</h2>
+          <p>We combined Mamba state space models with attention to predict non-linear changes in player motion. To match detections to tracks, we adjusted the spatial matching criterion to the player’s height in the image. This helps preserve identities when players partially overlap.</p>
+          <h2>Testing across sports</h2>
+          <p>We evaluated the tracker on SportsMOT and tested how well it transferred to ice hockey on VIP-HTD without training on hockey footage.</p>
+        </div>
+      </div>
+      <div class="next">
+        <a href="index.html#portfolio"><i class="bi bi-arrow-left" aria-hidden="true"></i> Projects</a>
+        <a href="alive-details.html">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Dheeraj Khanna</span>
+    <a href="#main">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Keep personal files out of this public site.
+*.keyfile
+*.pem
+*.key
+*.zip
+.env
+.env.*
+.obsidian/
+assets/*[Tt]ranscript*.pdf
+.DS_Store

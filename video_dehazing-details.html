@@ -1,175 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Underwater Image & Video Dehazing - Dheeraj Khanna</title>
-  <meta content="Classical and deep learning approaches to dehazing and enhancing underwater imagery." name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/profile_photo_website.jpeg" rel="icon">
-  <link href="assets/img/profile_photo_website.jpeg" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <!-- Apply the saved theme before first paint to avoid a flash -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Underwater dehazing | Dheeraj Khanna</title>
+  <meta name="description" content="Recovering contrast and color in underwater images and video.">
+  <link rel="canonical" href="https://dkhanna511.github.io/video_dehazing-details.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dkhanna511.github.io/video_dehazing-details.html">
+  <meta property="og:title" content="Underwater dehazing | Dheeraj Khanna">
+  <meta property="og:description" content="Recovering contrast and color in underwater images and video.">
+  <meta property="og:image" content="https://dkhanna511.github.io/assets/img/harbour.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/mark.svg">
+  <link rel="apple-touch-icon" href="assets/img/profile_photo_website.jpeg">
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("theme");
-        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
   </script>
-
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-
-  <!-- Main CSS File -->
-  <link href="./assets/css/main.css" rel="stylesheet">
-
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
-
-<body class="portfolio-details-page">
-
-  <header class="site-nav" id="site-nav">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-brand">
-        <span class="brand-mark">DK</span>
-        <span class="brand-name">Dheeraj Khanna</span>
-      </a>
-
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#publications">Publications</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#portfolio">Projects</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme">
-          <i class="bi bi-moon-stars icon-sun"></i>
-          <i class="bi bi-sun icon-moon"></i>
-        </button>
-        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
-          <i class="bi bi-list"></i>
-        </button>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="mark" href="index.html" aria-label="Dheeraj Khanna home"><img src="assets/img/mark.svg" alt="" width="48" height="40"></a>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#portfolio" aria-current="page">Projects</a>
+        <a href="index.html#publications">Research</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button id="theme" aria-label="Use light theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+        <a href="assets/Dheeraj_Khanna_Resume.pdf" class="button outline" target="_blank" rel="noopener">Résumé <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </header>
-
-  <main class="main">
-
-    <!-- Portfolio Details Section -->
-    <section id="portfolio-details" class="portfolio-details section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-8">
-            <div class="portfolio-details-slider swiper init-swiper">
-
-              <script type="application/json" class="swiper-config">
-                {
-                  "loop": true,
-                  "speed": 600,
-                  "autoplay": {
-                    "delay": 5000
-                  },
-                  "slidesPerView": "auto",
-                  "pagination": {
-                    "el": ".swiper-pagination",
-                    "type": "bullets",
-                    "clickable": true
-                  }
-                }
-              </script>
-
-              <div class="swiper-wrapper align-items-center">
-
-                <div class="swiper-slide">
-                  <img src="assets/img/portfolio/Dehazing-Miniproject.jpg" alt="Project screenshot" loading="lazy" decoding="async">
-                </div>
-
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
-          </div>
-
-          <div class="col-lg-4">
-            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-              <h2>Underwater Image &amp; Video Dehazing</h2>
-
-              <div class="pub-venue">Bharati Vidyapeeth's College of Engineering</div>
-
-              <p>
-                Underwater imagery suffers from severe colour cast and scattering-induced haze, which degrades
-                every downstream vision task. This project compared classical image-processing pipelines against
-                learned approaches on the same dehazing datasets.
-              </p>
-
-              <h4>What I built</h4>
-              <ul>
-                <li>A classical OpenCV pipeline using white balancing and adaptive thresholding to correct colour cast and recover contrast</li>
-                <li>Deep learning architectures trained on underwater dehazing datasets, evaluated against the classical baseline</li>
-                <li>A frame-wise processing path so the same methods could be applied to video, not just stills</li>
-              </ul>
-
-              <h4>Tech</h4>
-              <p>Python &middot; OpenCV &middot; PyTorch &middot; NumPy</p>
-
-              <p><em>Supervised by Dr. Rubeena Vohra, Assistant Professor, BVCOE.</em></p>
-            </div>
-          </div>
-
+  <main id="main" class="wrap">
+    <article>
+      <a href="index.html#portfolio" class="back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Projects</a>
+      <div class="role">BVCOE · Image processing</div>
+      <h1>Underwater dehazing</h1>
+      <p class="lead">Recovering contrast and color in underwater images and video.</p>
+      <div class="story">
+        <div class="gallery">
+          <a href="assets/img/portfolio/Dehazing-Miniproject.jpg" aria-label="Open full image"><img src="assets/img/portfolio/Dehazing-Miniproject.jpg" alt="Underwater images before and after dehazing"></a>
         </div>
-
+        <div class="copy">
+          <h2>Why underwater images lose contrast</h2>
+          <p>Light scatters in water and different wavelengths fade at different rates. I compared classical image processing with learned approaches to correct the resulting haze and color cast.</p>
+          <h2>Comparing methods</h2>
+          <p>I built an OpenCV baseline with white balancing and adaptive thresholding. I trained neural networks in PyTorch on the same datasets and applied the methods frame by frame to video. Dr. Rubeena Vohra supervised this project at Bharati Vidyapeeth’s College of Engineering.</p>
+        </div>
       </div>
-
-    </section><!-- /Portfolio Details Section -->
-
+      <div class="next">
+        <a href="index.html#portfolio"><i class="bi bi-arrow-left" aria-hidden="true"></i> Projects</a>
+        <a href="sportmamba-details.html">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
   </main>
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>&copy; <span class="year">2026</span> Dheeraj Khanna</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="https://github.com/dkhanna511" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://scholar.google.ca/citations?hl=en&amp;user=nOP9MUEAAAAJ" target="_blank" rel="noopener">Scholar</a>
-      </div>
-    </div>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Dheeraj Khanna</span>
+    <a href="#main">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
   </footer>
-
-  <a href="#" class="scroll-top" aria-label="Scroll to top"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="./assets/js/main.js"></script>
-
-  <script>document.querySelectorAll(".year").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
-
 </html>

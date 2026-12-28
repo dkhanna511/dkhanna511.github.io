@@ -1,202 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>RecipeDB: A Resource for Exploring Recipes - Dheeraj Khanna</title>
-  <meta content="A structured database of recipes and ingredients from 22 world regions, published in Database (Oxford Academic)." name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/profile_photo_website.jpeg" rel="icon">
-  <link href="assets/img/profile_photo_website.jpeg" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <!-- Apply the saved theme before first paint to avoid a flash -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RecipeDB | Dheeraj Khanna</title>
+  <meta name="description" content="Exploring how ingredients and nutrition vary across cuisines.">
+  <link rel="canonical" href="https://dkhanna511.github.io/recipedb-details.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dkhanna511.github.io/recipedb-details.html">
+  <meta property="og:title" content="RecipeDB | Dheeraj Khanna">
+  <meta property="og:description" content="Exploring how ingredients and nutrition vary across cuisines.">
+  <meta property="og:image" content="https://dkhanna511.github.io/assets/img/harbour.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/mark.svg">
+  <link rel="apple-touch-icon" href="assets/img/profile_photo_website.jpeg">
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("theme");
-        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
   </script>
-
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-
-  <!-- Main CSS File -->
-  <link href="./assets/css/main.css" rel="stylesheet">
-
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
-
-<body class="portfolio-details-page">
-
-  <header class="site-nav" id="site-nav">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-brand">
-        <span class="brand-mark">DK</span>
-        <span class="brand-name">Dheeraj Khanna</span>
-      </a>
-
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#publications">Publications</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#portfolio">Projects</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme">
-          <i class="bi bi-moon-stars icon-sun"></i>
-          <i class="bi bi-sun icon-moon"></i>
-        </button>
-        <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
-          <i class="bi bi-list"></i>
-        </button>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="mark" href="index.html" aria-label="Dheeraj Khanna home"><img src="assets/img/mark.svg" alt="" width="48" height="40"></a>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#portfolio" aria-current="page">Projects</a>
+        <a href="index.html#publications">Research</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button id="theme" aria-label="Use light theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+        <a href="assets/Dheeraj_Khanna_Resume.pdf" class="button outline" target="_blank" rel="noopener">Résumé <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </header>
-
-  <main class="main">
-
-
-    <!-- Portfolio Details Section -->
-    <section id="portfolio-details" class="portfolio-details section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-8">
-            <div class="portfolio-details-slider swiper init-swiper">
-
-              <script type="application/json" class="swiper-config">
-                {
-                  "loop": true,
-                  "speed": 600,
-                  "autoplay": {
-                    "delay": 5000
-                  },
-                  "slidesPerView": "auto",
-                  "pagination": {
-                    "el": ".swiper-pagination",
-                    "type": "bullets",
-                    "clickable": true
-                  }
-                }
-              </script>
-
-              <div class="swiper-wrapper align-items-center">
-
-                <!-- <div class="swiper-slide">
-                  <img src="assets/img/portfolio/RecipeDB.jpg" alt="Project screenshot" loading="lazy" decoding="async">
-                </div> -->
-
-                <!-- <div class="youtube-link ">
-                  <iframe width="800" height="510" src="https://www.youtube.com/embed/IJwZUeGC_do?autoplay=1&mute=1">
-                  </iframe>
-                </div> -->
-                
-                <!-- <div class="video-container"> -->
-                  <!-- <iframe width="800" height="510" src="https://www.youtube.com/embed/qGTQisaGSUA?autoplay=1&mute=1">
-                  </iframe> -->
-
-                  <!-- <iframe width="800" height="510" src="https://www.youtube.com/embed/qGTQisaGSUA" frameborder="0" allowfullscreen> </iframe> -->
-
-                  <!-- <iframe width="800" height="510" src="https://www.youtube.com/embed/IJwZUeGC_do" frameborder="0" allowfullscreen></iframe> -->
-
-                  <!-- Second Video -->
-                  
-                <!-- </div> -->
-                <div class="video-container" style="display: flex; gap: 20px; justify-content: center;">
-                  <iframe width="400" height="315" src="https://www.youtube.com/embed/qGTQisaGSUA" frameborder="0" allowfullscreen></iframe>
-                  <iframe width="400" height="315" src="https://www.youtube.com/embed/IJwZUeGC_do" frameborder="0" allowfullscreen></iframe>
-              </div>
-
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
-          </div>
-
-          <div class="col-lg-4">
-            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-              <h2>RecipeDB</h2>
-
-              <div class="pub-venue">Published in Database (Oxford Academic), 2020 &middot; 62 citations</div>
-
-              <p>
-                RecipeDB is a structured resource of recipes and ingredients drawn from over 22 world regions,
-                built to enable data-driven study of food. It links each recipe to its ingredients, cooking
-                processes, and nutritional profile so they can be analysed at scale rather than read one at a time.
-              </p>
-
-              <h4>My contribution</h4>
-              <ul>
-                <li>Built statistical analyses over ingredient co-occurrence and regional composition</li>
-                <li>Developed visualisations surfacing relationships between recipes, ingredients, and nutrition</li>
-                <li>Supported multi-level analysis: dietary classification, ingredient composition, and nutritional profiling</li>
-              </ul>
-
-              <h4>Tech</h4>
-              <p>Python &middot; Pandas &middot; SQL &middot; Data visualisation</p>
-
-              <p><em>Supervised by Dr. Ganesh Bagler, IIIT Delhi.</em></p>
-
-              <div class="pub-links">
-                <a href="https://academic.oup.com/database/article/doi/10.1093/database/baaa077/6006228?login=false" target="_blank" rel="noopener"><i class="bi bi-journal-text"></i> Read the paper</a>
-                <a href="https://cosylab.iiitd.edu.in/recipedb/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Visit RecipeDB</a>
-              </div>
-            </div>
-          </div>
-
+  <main id="main" class="wrap">
+    <article>
+      <a href="index.html#portfolio" class="back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Projects</a>
+      <div class="role">Database · Oxford Academic</div>
+      <h1>RecipeDB</h1>
+      <p class="lead">Exploring how ingredients and nutrition vary across cuisines.</p>
+      <div class="story">
+        <div class="gallery">
+          <a href="assets/img/portfolio/RecipeDB.jpg" aria-label="Open full image"><img src="assets/img/portfolio/RecipeDB.jpg" alt="Diagram showing RecipeDB’s links between recipes and nutrition"></a>
         </div>
-
+        <div class="copy">
+          <div class="links"><a href="https://academic.oup.com/database/article/doi/10.1093/database/baaa077/6006228?login=false" target="_blank" rel="noopener">Read the paper <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="https://cosylab.iiitd.edu.in/recipedb/" target="_blank" rel="noopener">Visit RecipeDB <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="https://www.youtube.com/watch?v=IJwZUeGC_do" target="_blank" rel="noopener">Video 1 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="https://www.youtube.com/watch?v=qGTQisaGSUA" target="_blank" rel="noopener">Video 2 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+          <h2>A global recipe database</h2>
+          <p>RecipeDB links recipes from over 22 regions to their ingredients, cooking processes and nutritional profiles. It makes it possible to compare thousands of dishes across cuisines.</p>
+          <h2>My contribution</h2>
+          <p>I analyzed which ingredients commonly appear together and how those pairings vary by region. I built visualizations to explore dietary classifications, ingredient composition and nutrition using Python, Pandas and SQL. Dr. Ganesh Bagler supervised this research at IIIT Delhi.</p>
+        </div>
       </div>
-
-    </section><!-- /Portfolio Details Section -->
-
+      <div class="next">
+        <a href="index.html#portfolio"><i class="bi bi-arrow-left" aria-hidden="true"></i> Projects</a>
+        <a href="video_dehazing-details.html">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
   </main>
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>&copy; <span class="year">2026</span> Dheeraj Khanna</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="https://github.com/dkhanna511" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://scholar.google.ca/citations?hl=en&amp;user=nOP9MUEAAAAJ" target="_blank" rel="noopener">Scholar</a>
-      </div>
-    </div>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Dheeraj Khanna</span>
+    <a href="#main">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
   </footer>
-
-  <a href="#" class="scroll-top" aria-label="Scroll to top"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="./assets/js/main.js"></script>
-
-  <script>document.querySelectorAll(".year").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
-
 </html>

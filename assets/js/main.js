@@ -1,213 +1,95 @@
-/**
- * Portfolio behaviour — Dheeraj Khanna
- * Theme, navigation, scrollspy, and third-party init.
- */
-(function () {
-  "use strict";
+const root = document.documentElement;
+const themeButton = document.querySelector('#theme');
+const nav = document.querySelector('#navigation');
+const menu = document.querySelector('#menu');
 
-  const $ = (sel, ctx = document) => ctx.querySelector(sel);
-  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+function updateThemeButton() {
+  const light = root.dataset.theme === 'light';
+  themeButton.setAttribute('aria-label', light ? 'Use dark theme' : 'Use light theme');
+  themeButton.firstElementChild.className = light ? 'bi bi-moon' : 'bi bi-sun';
+}
+updateThemeButton();
+themeButton.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  updateThemeButton();
+});
 
-  /* ---------------------------------------------------------
-   * Theme toggle
-   * The initial theme is applied by an inline script in <head>
-   * so there is no flash; this only handles user toggling.
-   * ------------------------------------------------------- */
-  const themeToggle = $("#theme-toggle");
-
-  function currentTheme() {
-    const stored = document.documentElement.getAttribute("data-theme");
-    if (stored) return stored;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', open);
+  menu.firstElementChild.className = open ? 'bi bi-x-lg' : 'bi bi-list';
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
   }
+});
+document.querySelector('header').addEventListener('focusout', e => {
+  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+});
+document.querySelector('#year').textContent = new Date().getFullYear();
 
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const next = currentTheme() === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem("theme", next);
-      } catch (e) {
-        /* storage unavailable (private mode) — theme still applies for this page */
-      }
+const portrait = document.querySelector('.portrait');
+if (portrait) {
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  function highlightSection() {
+    const end = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= 145 || end) index = i;
     });
-  }
-
-  /* ---------------------------------------------------------
-   * Mobile navigation
-   * ------------------------------------------------------- */
-  const burger = $("#nav-burger");
-  const navLinks = $("#nav-links");
-
-  function closeNav() {
-    if (!navLinks) return;
-    navLinks.classList.remove("open");
-    if (burger) {
-      burger.setAttribute("aria-expanded", "false");
-      const icon = burger.querySelector("i");
-      if (icon) icon.className = "bi bi-list";
-    }
-  }
-
-  if (burger && navLinks) {
-    burger.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("open");
-      burger.setAttribute("aria-expanded", String(open));
-      const icon = burger.querySelector("i");
-      if (icon) icon.className = open ? "bi bi-x" : "bi bi-list";
-    });
-
-    $$("a", navLinks).forEach((a) => a.addEventListener("click", closeNav));
-
-    document.addEventListener("click", (e) => {
-      if (!navLinks.contains(e.target) && !burger.contains(e.target)) closeNav();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeNav();
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   }
+  window.addEventListener('scroll', highlightSection, {passive: true});
+  window.addEventListener('resize', highlightSection);
+  window.addEventListener('pageshow', highlightSection);
+  highlightSection();
 
-  /* ---------------------------------------------------------
-   * Nav border on scroll + scrollspy
-   * ------------------------------------------------------- */
-  const siteNav = $("#site-nav");
-  const spyLinks = $$(".nav-links a").filter((a) => a.hash && $(a.hash));
-
-  function onScroll() {
-    const y = window.scrollY;
-
-    if (siteNav) siteNav.classList.toggle("scrolled", y > 8);
-
-    const scrollTopBtn = $(".scroll-top");
-    if (scrollTopBtn) scrollTopBtn.classList.toggle("active", y > 300);
-
-    // scrollspy — highlight the section currently under the nav
-    let active = null;
-    const probe = y + (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 68) + 40;
-    spyLinks.forEach((link) => {
-      const section = $(link.hash);
-      if (!section) return;
-      if (probe >= section.offsetTop && probe < section.offsetTop + section.offsetHeight) {
-        active = link;
-      }
-    });
-    spyLinks.forEach((l) => l.classList.toggle("active", l === active));
+  function choices(group, select) {
+    const buttons = group.querySelectorAll('button');
+    group.hidden = false;
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(other => other.setAttribute('aria-pressed', other === button));
+      select(button.value);
+    }));
   }
+  choices(document.querySelector('.views'), value => portrait.dataset.view = value);
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("load", onScroll);
-  onScroll();
-
-  /* ---------------------------------------------------------
-   * Smooth scroll for in-page anchors, offset for the fixed nav
-   * ------------------------------------------------------- */
-  $$('a[href^="#"]').forEach((anchor) => {
-    const href = anchor.getAttribute("href");
-    if (!href || href === "#") return;
-
-    anchor.addEventListener("click", (e) => {
-      const target = $(href);
-      if (!target) return;
-      e.preventDefault();
-      const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 68;
-      window.scrollTo({ top: target.offsetTop - navH - 12, behavior: "smooth" });
-      history.replaceState(null, "", href);
+  const projects = [...document.querySelectorAll('.project')];
+  const expand = document.querySelector('#expand');
+  let filter = 'all';
+  function updateProjects() {
+    const all = filter === 'all';
+    const expanded = expand.getAttribute('aria-expanded') === 'true';
+    projects.forEach((project, index) => {
+      project.hidden = all ? index >= 3 && !expanded : !project.dataset.types.split(' ').includes(filter);
     });
+    expand.hidden = !all;
+    expand.firstElementChild.textContent = expanded ? 'Show fewer projects' : 'View all ' + projects.length + ' projects';
+    expand.lastElementChild.className = expanded ? 'bi bi-arrow-up' : 'bi bi-arrow-down';
+    highlightSection();
+  }
+  expand.addEventListener('click', () => {
+    const opening = expand.getAttribute('aria-expanded') !== 'true';
+    expand.setAttribute('aria-expanded', opening);
+    updateProjects();
+    if (opening) projects[3].focus({preventScroll: true});
+    else document.querySelector('#portfolio').scrollIntoView();
   });
-
-  const scrollTopBtn = $(".scroll-top");
-  if (scrollTopBtn) {
-    scrollTopBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
-  /* ---------------------------------------------------------
-   * Preloader
-   * ------------------------------------------------------- */
-  const preloader = $("#preloader");
-  if (preloader) {
-    window.addEventListener("load", () => preloader.remove());
-    // safety net so a slow asset can never trap the page behind the loader
-    setTimeout(() => preloader.remove(), 4000);
-  }
-
-  /* ---------------------------------------------------------
-   * Third-party init (each guarded — pages load different bundles)
-   * ------------------------------------------------------- */
-  window.addEventListener("load", () => {
-    if (typeof AOS !== "undefined") {
-      AOS.init({ duration: 550, easing: "ease-out-cubic", once: true, mirror: false, offset: 40 });
-    }
-
-    if (typeof PureCounter !== "undefined") new PureCounter();
-
-    if (typeof GLightbox !== "undefined") GLightbox({ selector: ".glightbox" });
-
-    const typedEl = $(".typed");
-    if (typedEl && typeof Typed !== "undefined") {
-      new Typed(".typed", {
-        strings: typedEl.getAttribute("data-typed-items").split(","),
-        loop: true,
-        typeSpeed: 65,
-        backSpeed: 32,
-        backDelay: 2200,
-      });
-    }
-
-    // Swiper (project detail pages)
-    if (typeof Swiper !== "undefined") {
-      $$(".init-swiper").forEach((el) => {
-        const cfgEl = el.querySelector(".swiper-config");
-        if (!cfgEl) return;
-        try {
-          new Swiper(el, JSON.parse(cfgEl.innerHTML.trim()));
-        } catch (err) {
-          console.warn("Swiper config parse failed", err);
-        }
-      });
-    }
-
-    // Isotope filtering (projects grid)
-    if (typeof Isotope !== "undefined" && typeof imagesLoaded !== "undefined") {
-      $$(".isotope-layout").forEach((wrap) => {
-        const container = wrap.querySelector(".isotope-container");
-        if (!container) return;
-
-        let iso;
-        imagesLoaded(container, () => {
-          iso = new Isotope(container, {
-            itemSelector: ".isotope-item",
-            layoutMode: wrap.getAttribute("data-layout") || "masonry",
-            filter: wrap.getAttribute("data-default-filter") || "*",
-            sortBy: wrap.getAttribute("data-sort") || "original-order",
-          });
-        });
-
-        $$(".isotope-filters li", wrap).forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const active = wrap.querySelector(".isotope-filters .filter-active");
-            if (active) active.classList.remove("filter-active");
-            btn.classList.add("filter-active");
-            if (iso) iso.arrange({ filter: btn.getAttribute("data-filter") });
-          });
-        });
-      });
-    }
+  choices(document.querySelector('.filters'), value => {
+    filter = value;
+    expand.setAttribute('aria-expanded', 'false');
+    updateProjects();
   });
-
-  /* ---------------------------------------------------------
-   * Land correctly when arriving with a hash
-   * ------------------------------------------------------- */
-  window.addEventListener("load", () => {
-    if (!window.location.hash) return;
-    const target = $(window.location.hash);
-    if (!target) return;
-    setTimeout(() => {
-      const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 68;
-      window.scrollTo({ top: target.offsetTop - navH - 12, behavior: "smooth" });
-    }, 120);
-  });
-})();
+  updateProjects();
+}
