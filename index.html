@@ -1,534 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Dheeraj Khanna - Computer Vision Engineer & Researcher</title>
-  <meta content="Portfolio of Dheeraj Khanna, Computer Vision Engineer and MASc graduate from University of Waterloo" name="description">
-  <meta content="Computer Vision, Deep Learning, Machine Learning, Multi-Object Tracking, Research" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/profile_photo_website.jpeg" rel="icon">
-  <link href="assets/img/profile_photo_website.jpeg" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-  <!-- Main CSS File -->
-  <link href="./assets/css/main.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dheeraj Khanna | Computer Vision &amp; ML Engineer</title>
+  <meta name="description" content="Computer vision for robotics at Mecka AI. Research on multi-object tracking, human motion and video annotation at the University of Waterloo.">
+  <link rel="canonical" href="https://dkhanna511.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dkhanna511.github.io/">
+  <meta property="og:title" content="Dheeraj Khanna | Computer Vision &amp; ML Engineer">
+  <meta property="og:description" content="Computer vision for robotics at Mecka AI. Research on multi-object tracking, human motion and video annotation at the University of Waterloo.">
+  <meta property="og:image" content="https://dkhanna511.github.io/assets/img/harbour.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/mark.svg">
+  <link rel="apple-touch-icon" href="assets/img/profile_photo_website.jpeg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
-
-<body class="index-page">
-
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="profile-img">
-      <img src="assets/img/profile_photo_website.jpeg" alt="Dheeraj Khanna Profile" class="img-fluid rounded-circle">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="mark" href="#hero" aria-label="Dheeraj Khanna home"><img src="assets/img/mark.svg" alt="" width="48" height="40"></a>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#portfolio">Projects</a>
+        <a href="#publications">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button id="theme" aria-label="Use light theme"><i class="bi bi-sun" aria-hidden="true"></i></button>
+        <a href="assets/Dheeraj_Khanna_Resume.pdf" class="button outline" target="_blank" rel="noopener">Résumé <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
     </div>
-
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <h1 class="sitename">Dheeraj Khanna</h1>
-    </a>
-
-    <div class="social-links text-center">
-      <a href="https://github.com/dkhanna511" class="github" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://scholar.google.ca/citations?hl=en&user=nOP9MUEAAAAJ" class="google-scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-      <a href="https://www.linkedin.com/in/dheeraj-khanna-05/" class="linkedin" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-    </div>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i>About</a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i>Resume</a></li>
-        <li><a href="#portfolio"><i class="bi bi-images navicon"></i>Portfolio</a></li>
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i>Contact</a></li>
-      </ul>
-    </nav>
   </header>
-
-  <main class="main">
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-      <div class="hero-bg"></div>
-      <img src="assets/img/20240525_192628183_iOS.jpg" alt="" data-aos="fade-in" class="profile-img animated-glow">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <h2>Dheeraj Khanna</h2>
-        <p>I'm a <span class="typed" data-typed-items="Computer Vision Developer, Researcher, Deep Learning Engineer, Machine Learning Engineer"></span></p>
-        <div class="hero-links">
-          <a href="assets/Dheeraj_Khanna_Resume.pdf" target="_blank" class="btn-primary">View Resume</a>
-          <a href="assets/Official_Transcript_Dheeraj_Khanna.pdf" target="_blank" class="btn-secondary">Transcripts</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-      <div class="container section-title" data-aos="fade-up">
-        <h2>About Me</h2>
-        <p>Computer Vision Engineer & Researcher passionate about solving real-world problems with AI</p>
-      </div>
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="modern-card" style="padding: 10px;">
-              <div class="content">
-                <h3 style="color: var(--accent-color); margin-bottom: 25px;">Welcome to my portfolio!</h3>
-                <p class="lead" style="font-size: 18px; margin-bottom: 25px;">
-                  I'm Dheeraj, a Computer Vision Engineer and MASc graduate from the University of Waterloo, 
-                  specializing in advanced deep learning and computer vision solutions.
-                </p>
-                
-                <div class="row" style="margin-bottom: 25px;">
-                  <div class="col-md-6">
-                    <h5 style="color: var(--accent-color); margin-bottom: 15px;">🎯 Current Focus</h5>
-                    <ul class="list-unstyled">
-                      <li>• Multi-object tracking systems</li>
-                      <li>• Motion prediction algorithms</li>
-                      <li>• Automated annotation pipelines</li>
-                    </ul>
-                  </div>
-                  <div class="col-md-6">
-                    <h5 style="color: var(--accent-color); margin-bottom: 15px;">🏆 Recent Achievements</h5>
-                    <ul class="list-unstyled">
-                      <li>• Papers accepted at CVPR Workshops 2025</li>
-                      <li>• Published at CRV 2024</li>
-                      <li>• 3+ years industry experience</li>
-                    </ul>
-                  </div>
-                </div>
-
-                <p>
-                  My expertise spans from academic research in Multi-Object Tracking, sequence models and self-attention techniques to 
-                  practical applications in autonomous vehicles, including sensor calibration, and edge device deployment. 
-                  I'm passionate about applying AI and robotics to create meaningful impact in the real world.
-                </p>
-                
-                <p>
-                  Explore my projects, publications, and technical experiences throughout this portfolio. 
-                  Feel free to connect - I'm always excited to discuss innovative AI solutions and collaborate on impactful projects!
-                </p>
-              </div>
-            </div>
+  <main id="main" class="wrap">
+    <div id="hero">
+      <section id="about" aria-label="About me">
+        <div class="intro">
+          <div class="role">Computer Vision &amp; ML Engineer</div>
+          <h1>Dheeraj<br>Khanna<span>.</span></h1>
+          <p>I build perception systems for robotics at <a href="https://mecka.ai/">Mecka AI</a>. My work focuses on human motion, multi-object tracking, and automated video annotation.</p>
+          <div class="social">
+            <a href="#portfolio" class="button primary">View projects <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+            <a href="https://github.com/dkhanna511" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/dheeraj-khanna-05/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a href="https://scholar.google.ca/citations?hl=en&amp;user=nOP9MUEAAAAJ" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></a>
+            <a href="mailto:khannaaiig@gmail.com" aria-label="Email" title="Email" target="_blank" rel="noopener"><i class="bi bi-envelope" aria-hidden="true"></i></a>
           </div>
         </div>
-      </div>
-    </section>
-
-    
-    <!-- What's New Section -->
-    <section id="whats-new" class="whats-new section">
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Recent Updates</h2>
-        <p>Latest accomplishments, milestones, and exciting developments</p>
-      </div>
-
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-10 mx-auto" data-aos="fade-up" data-aos-delay="200">
-            
-            <div class="whats-new-item">
-              <div>
-                <span class="icon">🎉</span>
-                <strong>April 2025:</strong> Our paper "Attention-Mamba for Multi-Object Tracking" was accepted at the Conference on Robots and Vision (CRV) 2025.
-              </div>
-            </div>
-
-            <div class="whats-new-item">
-              <div>
-                <span class="icon">🎉</span>
-                <strong>April 2025:</strong> Our paper "SportMamba: Adaptive Non-Linear Multi-Object Tracking with State Space Models for Team Sports" was accepted at the CVPR Workshop 2025.
-              </div>
-            </div>
-
-            <div class="whats-new-item">
-              <div>
-                <span class="icon">🎓</span>
-                <strong>March 2025:</strong> Successfully submitted my thesis 
-                <a href="https://uwspace.uwaterloo.ca/items/0123e2e6-8212-4663-b034-b7fde8202da9" target="_blank">"Multi-Object Tracking using Mamba and an Investigation into Data Association Strategies"</a> 
-                and graduated with MASc in Systems Design Engineering!
-              </div>
-            </div>
-
-            <div class="whats-new-item">
-              <div>
-                <span class="icon">📄</span>
-                <strong>April 2024:</strong> Our paper 
-                <a href="https://assets.pubpub.org/r2fi7xpe/dxv-51715791237544.pdf" target="_blank">"POPCat: Propagation of particles for complex annotation tasks"</a> 
-                was published at the Conference of Robots and Vision (CRV) 2024.
-              </div>
-            </div>
-
-            <div class="whats-new-item">
-              <div>
-                <span class="icon">🔄</span>
-                <strong>January 2023:</strong> Changed my program at the University of Waterloo to Master of Applied Science in System Design Engineering (MASc SYDE) under Prof. John Zelek.
-              </div>
-            </div>
-
-            <div class="whats-new-item">
-              <div>
-                <span class="icon">💼</span>
-                <strong>February 2022:</strong> Joined <a href="https://lenscorp.ai/" target="_blank">LENS AI</a> as a Computer Vision Research Engineer.
-              </div>
-            </div>
-
-            <div class="whats-new-item">
-              <div>
-                <span class="icon">📖</span>
-                <strong>November 2020:</strong> Our work at IIITD, 
-                <a href="https://academic.oup.com/database/article/doi/10.1093/database/baaa077/6006228?login=false" target="_blank">"Recipedb: A resource for exploring recipes"</a>, 
-                got published in Database Journal.
-              </div>
-            </div>
-
-            <div class="whats-new-item">
-              <div>
-                <span class="icon">🏆</span>
-                <strong>July 2020:</strong> 2nd runner-up in Microsoft Hackathon 2020. 
-                <a href="https://drive.google.com/file/d/1spsEK3nCA0Unc6swHKIm1YcIXSSgrvxj/view" target="_blank">Watch demo</a>.
-              </div>
-            </div>
-
+        <figure class="portrait" data-view="boxes">
+          <img src="assets/img/harbour.webp" width="1312" height="1750" alt="Dheeraj by the water with a ferry in the background" fetchpriority="high">
+          <!-- Hand-positioned overlays share the photograph’s coordinate system. -->
+          <div class="box person" aria-hidden="true"><span>person</span></div>
+          <div class="box boat" aria-hidden="true"><span>boat</span></div>
+          <svg class="skeleton" viewBox="54 385 905 755" aria-hidden="true">
+            <path d="M309 662L337 679L368 660M337 679L349 788M255 806L349 788L446 789L497 914L480 1022M255 806L233 944L235 1090L265 1141M349 788L360 940L374 1067M290 1076L374 1067L454 1062M290 1076L316 1260M454 1062L490 1250"/>
+            <g>
+              <circle cx="309" cy="662" r="7"/><circle cx="337" cy="679" r="7"/><circle cx="368" cy="660" r="7"/>
+              <circle cx="255" cy="806" r="9"/><circle cx="349" cy="788" r="9"/><circle cx="446" cy="789" r="9"/>
+              <circle cx="233" cy="944" r="9"/><circle cx="497" cy="914" r="9"/><circle cx="480" cy="1022" r="9"/>
+              <circle cx="235" cy="1090" r="9"/><circle cx="360" cy="940" r="9"/><circle cx="290" cy="1076" r="9"/>
+              <circle cx="374" cy="1067" r="9"/><circle cx="454" cy="1062" r="9"/>
+            </g>
+          </svg>
+          <div class="views" role="group" aria-label="Illustrative photo overlays" hidden>
+            <button value="photo" aria-pressed="false"><i class="bi bi-image" aria-hidden="true"></i>Photo</button>
+            <button value="boxes" aria-pressed="true"><i class="bi bi-bounding-box" aria-hidden="true"></i>Detection</button>
+            <button value="pose" aria-pressed="false"><i class="bi bi-person-arms-up" aria-hidden="true"></i>Pose</button>
           </div>
+        </figure>
+      </section>
+    </div>
+
+    <section id="portfolio">
+      <div class="section-head">
+        <h2>Selected projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button value="all" aria-pressed="true">All</button>
+          <button value="research" aria-pressed="false">Research</button>
+          <button value="vision" aria-pressed="false">Vision</button>
+          <button value="robotics" aria-pressed="false">Robotics</button>
         </div>
       </div>
+      <div class="grid" id="projects">
+        <a class="project sportmamba" href="sportmamba-details.html" data-types="research vision">
+          <div class="thumb"><img src="assets/img/portfolio/pitch.svg" alt="Illustration of player trajectories on a football pitch" loading="lazy"></div>
+          <h3>SportMamba <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>Tracking players through sharp turns and occlusions in team sports.</p>
+        </a>
+        <a class="project alive" href="alive-details.html" data-types="vision robotics">
+          <div class="thumb"><img src="assets/img/portfolio/IIIT_Delhi_ALIVE_Projet_Perception.jpg" alt="Object detections in a camera view and the corresponding LiDAR data" loading="lazy"></div>
+          <h3>ALIVE <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>Aligning camera images and LiDAR point clouds for a self-driving car.</p>
+        </a>
+        <a class="project msr" href="msr-details.html" data-types="vision">
+          <div class="thumb"><img src="assets/img/portfolio/Microsoft.jpg" alt="Cars lined up at the driving test center" loading="lazy"></div>
+          <h3>Automated license testing <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>Evaluating a driving test with the two cameras on a single phone.</p>
+        </a>
+        <a class="project popcat" href="popcat-details.html" data-types="research vision">
+          <div class="thumb"><img src="assets/img/portfolio/POPCat-work.jpg" alt="Dheeraj presenting the POPCat poster" loading="lazy"></div>
+          <h3>POPCat <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>Turning a few labeled points into bounding boxes across a video.</p>
+        </a>
+        <a class="project escalade" href="escalade-details.html" data-types="robotics">
+          <div class="thumb"><img src="assets/img/portfolio/Escalade_bot_pic2.jpeg" alt="Escalade robot with its ultrasonic sensors" loading="lazy"></div>
+          <h3>Escalade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>Pairing a wall-climbing robot with an autonomous line follower.</p>
+        </a>
+        <a class="project eyantra" href="eyantra-details.html" data-types="robotics vision">
+          <div class="thumb"><img src="assets/img/portfolio/E-Yantra.jpg" alt="Harvester Bot on a square test grid" loading="lazy"></div>
+          <h3>Harvester Bot <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>Finding, picking and sorting fruit on a competition grid.</p>
+        </a>
+        <a class="project recipedb" href="recipedb-details.html" data-types="research">
+          <div class="thumb"><img src="assets/img/portfolio/RecipeDB.jpg" alt="Diagram showing RecipeDB’s links between recipes and nutrition" loading="lazy"></div>
+          <h3>RecipeDB <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>Exploring how ingredients and nutrition vary across cuisines.</p>
+        </a>
+        <a class="project video_dehazing" href="video_dehazing-details.html" data-types="vision">
+          <div class="thumb"><img src="assets/img/portfolio/Dehazing-Miniproject.jpg" alt="Underwater images before and after dehazing" loading="lazy"></div>
+          <h3>Underwater dehazing <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>Recovering contrast and color in underwater images and video.</p>
+        </a>
+      </div>
+      <button class="button outline" id="expand" aria-expanded="false" aria-controls="projects" hidden><span>View all projects</span> <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
     </section>
 
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section light-background">
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Technical Skills</h2>
-        <p>Core technologies and frameworks I work with regularly</p>
+    <section id="publications">
+      <div class="section-head">
+        <h2>Research</h2>
+        <a href="https://scholar.google.ca/citations?hl=en&amp;user=nOP9MUEAAAAJ" class="text-link" target="_blank" rel="noopener">Google Scholar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </div>
+      <p class="summary">5 papers <span>/</span> 125+ citations <span>/</span> 1 patent application</p>
+      <details>
+        <summary><span>CVPR Workshops 2025</span><strong>SportMamba: Adaptive Non-Linear Multi-Object Tracking with State Space Models for Team Sports</strong><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <div class="abstract">
+          <p>We combined attention with state space models to predict how players move and keep their identities consistent when they overlap.</p>
+          <div class="links"><a href="https://arxiv.org/abs/2506.03335" target="_blank" rel="noopener">arXiv <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="https://cvpr.thecvf.com/virtual/2025/35511" target="_blank" rel="noopener">CVPR <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="sportmamba-details.html">Project page <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+        </div>
+      </details>
+      <details>
+        <summary><span>CRV 2025</span><strong>Attention-Mamba for Multi-Object Tracking</strong><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <div class="abstract">
+          <p>We studied how combining attention with Mamba affects motion prediction and how a tracker associates new detections with existing tracks.</p>
+          <div class="links"><a href="https://scholar.google.ca/citations?hl=en&amp;user=nOP9MUEAAAAJ" target="_blank" rel="noopener">Google Scholar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+        </div>
+      </details>
+      <details>
+        <summary><span>CRV 2024</span><strong>POPCat: Propagation of Particles for Complex Annotation Tasks</strong><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <div class="abstract">
+          <p>Our system follows labeled points from frame to frame and turns them into bounding boxes. It processes about ten frames per second.</p>
+          <div class="links"><a href="https://assets.pubpub.org/r2fi7xpe/dxv-51715791237544.pdf" target="_blank" rel="noopener">PDF <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="popcat-details.html">Project page <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+        </div>
+      </details>
+      <details>
+        <summary><span>Database 2020</span><strong>RecipeDB: A Resource for Exploring Recipes</strong><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <div class="abstract">
+          <p>RecipeDB links recipes, ingredients, cooking techniques and nutrition across cuisines.</p>
+          <div class="links"><a href="https://academic.oup.com/database/article/doi/10.1093/database/baaa077/6006228?login=false" target="_blank" rel="noopener">Journal <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="recipedb-details.html">Project page <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+        </div>
+      </details>
+      <details>
+        <summary><span>CVPR Workshops 2019</span><strong>NTIRE 2019 Challenge on Video Super-Resolution: Methods and Results</strong><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <div class="abstract">
+          <p>The NTIRE challenge report compares methods for recovering high-resolution video from lower-resolution frames.</p>
+          <div class="links"><a href="https://scholar.google.ca/citations?hl=en&amp;user=nOP9MUEAAAAJ" target="_blank" rel="noopener">Google Scholar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+        </div>
+      </details>
+      <details>
+        <summary><span>US patent filing 2025</span><strong>Systems and Methods for Annotating and Tracking Objects in a Video</strong><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <div class="abstract">
+          <p>US application 19/189,775 covers methods for annotating and tracking objects across video frames.</p>
+          <div class="links"><a href="https://patents.google.com/patent/US20250336222A1/en" target="_blank" rel="noopener">Published application <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+        </div>
+      </details>
+      <details>
+        <summary><span>MASc thesis 2025</span><strong>Multi-Object Tracking using Mamba and an Investigation into Data Association Strategies</strong><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <div class="abstract">
+          <p>I compared motion models for multi-object tracking and studied how the way we match detections to tracks affects performance.</p>
+          <div class="links"><a href="https://uwspace.uwaterloo.ca/items/0123e2e6-8212-4663-b034-b7fde8202da9" target="_blank" rel="noopener">UWSpace <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+        </div>
+      </details>
+    </section>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row skills-content skills-animation">
-          <div class="col-lg-6">
-            <div class="progress">
-              <span class="skill"><span>Python</span> <i class="val">95%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill"><span>PyTorch</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill"><span>OpenCV</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="progress">
-              <span class="skill"><span>C++</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill"><span>Docker</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill"><span>Pandas</span> <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-          </div>
+    <section id="experience">
+      <div class="section-head" id="resume">
+        <h2>Experience</h2>
+        <a href="assets/Dheeraj_Khanna_Resume.pdf" class="text-link" target="_blank" rel="noopener">Full résumé <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="job">
+        <div class="dates">Aug 2025 – Present<br> <span>Toronto, Canada</span></div>
+        <div>
+          <h3><a href="https://mecka.ai/" target="_blank" rel="noopener">Mecka AI <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></h3>
+          <div class="position">Software Engineer, ML</div>
+          <p>I build pipelines that turn real-world video into training data for robotics. I work on human motion estimation, 3D reconstruction and tools to evaluate data quality.</p>
         </div>
       </div>
-    </section>
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section light-background">
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Professional Experience</h2>
-        <p>My journey through industry and research positions</p>
-      </div>
-
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="200">
-            
-            <!-- VIP Lab experience -->
-            <div class="resume-item experience-item">
-              <div class="content">
-                <h4>Graduate Student Researcher | VIP Lab</h4>
-                <h5>September 2022 - Present</h5>
-                <p><em>University of Waterloo, Ontario</em></p>
-                <ul>
-                  <li>Benchmarked multiple object tracking datasets with state-of-the-art techniques including Transformers, Diffusion models, Graph Neural Networks, Mamba, and motion models such as Kalman Filters</li>
-                  <li>Created a novel automatic bounding box annotation pipeline to annotate videos with multiple objects achieving 10 FPS speed using Point Tracking (PIPs, TAPIR), Segment Anything (SAM), and Yolo-V8</li>
-                  <li>Developed proprietary algorithms to calculate velocities of assembly parts in bowl feeder mechanisms, enhancing production yield and reducing manual intervention time</li>
-                </ul>
-              </div>
-              <div class="logos">
-                <img src="assets/img/University_of_Waterloo_seal.svg.png" alt="University of Waterloo" class="img-fluid logo">
-                <img src="assets/img/viplogo-1.png" alt="VIP Lab" class="img-fluid logo">
-              </div>
-            </div>
-
-            <!-- LENS Corporation experience -->
-            <div class="resume-item experience-item">
-              <div class="content">
-                <h4>Computer Vision Research Engineer</h4>
-                <h5>February 2022 - May 2022</h5>
-                <p><em>LENS Corporation, India</em></p>
-                <ul>
-                  <li>Corrected and evaluated programs for fingerprint matching algorithms in C++ using ROC Curve and similarity score metrics</li>
-                  <li>Programmed a C++ pipeline with OpenCV and Torchscript for deploying deep learning models for fingerprint feature extraction on GPU and CPU systems</li>
-                </ul>
-              </div>
-              <div class="logos">
-                <img src="assets/img/LENS.jpeg" alt="LENS Corporation" class="img-fluid logo">
-              </div>
-            </div>
-
-            <!-- IIIT Delhi experience -->
-            <div class="resume-item experience-item">
-              <div class="content">
-                <h4>Perception Research Engineer</h4>
-                <h5>October 2020 - February 2022</h5>
-                <p><em>Autonomous Vehicle Project | IIIT Delhi, India</em></p>
-                <ul>
-                  <li>Designed and deployed a robust system for calibrating 2 front-facing cameras and a LiDAR on a self-driving vehicle, enhancing sensor fusion accuracy</li>
-                  <li>Benchmarked and optimized lane detection and tracking algorithms using Torchscript and C++, integrated with ROS for autonomous vehicle deployment, achieving 12+ FPS real-time processing</li>
-                </ul>
-              </div>
-              <div class="logos">
-                <img src="assets/img/IIIT-Delhi.jpg" alt="IIIT Delhi" class="img-fluid logo">
-              </div>
-            </div>
-
-            <!-- Microsoft Research Experience -->
-            <div class="resume-item experience-item">
-              <div class="content">
-                <h4>Research Intern</h4>
-                <h5>February 2020 - October 2020</h5>
-                <p><em>Microsoft Research India</em></p>
-                <ul>
-                  <li>Led the deployment of the Automated Driver License Testing (ALT) project at the Institute of Driving Training and Research (IDTR) in Bihar</li>
-                  <li>Implemented algorithms to refactor and scale the project for various Regional Transport Offices (RTO) across India, leading to deployment in 10+ cities with 99% accuracy</li>
-                </ul>
-              </div>
-              <div class="logos">
-                <img src="assets/img/microsoft_research_logo.jpg" alt="Microsoft Research" class="img-fluid logo">
-              </div>
-            </div>
-
-            <div class="text-center mt-4">
-              <a href="assets/Dheeraj_Khanna_Resume.pdf" target="_blank" class="btn btn-primary" style="padding: 12px 30px; border-radius: 25px; background: var(--gradient-primary); border: none; font-weight: 500;">
-                <i class="bi bi-download me-2"></i>Download Full Resume
-              </a>
-            </div>
-          </div>
+      <div class="job">
+        <div class="dates">Sep 2022 – Apr 2025<br> <span>Waterloo, Canada</span></div>
+        <div>
+          <h3><a href="https://uwaterloo.ca/vision-image-processing-lab/" target="_blank" rel="noopener">University of Waterloo <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></h3>
+          <div class="position">Graduate Student Researcher, VIP Lab</div>
+          <p>I earned my MASc in Systems Design Engineering studying multi-object tracking with state space models. I also built a video annotation pipeline and measured the speed of moving parts in industrial bowl feeders.</p>
         </div>
       </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section id="stats" class="stats section">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-journal-richtext"></i>
-              <span data-purecounter-start="0" data-purecounter-end="10" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Projects Completed</strong></p>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-trophy"></i>
-              <span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Publications</strong></p>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-clock"></i>
-              <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Years Experience</strong></p>
-            </div>
-          </div>
+      <div class="job">
+        <div class="dates">Feb 2022 – May 2022<br> <span>India</span></div>
+        <div>
+          <h3><a href="https://lenscorp.ai/" target="_blank" rel="noopener">LENS Corporation <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></h3>
+          <div class="position">Computer Vision Research Engineer</div>
+          <p>I evaluated fingerprint matching algorithms and built a C++ pipeline with OpenCV and TorchScript to extract features on CPUs and GPUs.</p>
         </div>
       </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section light-background">
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Featured Projects</h2>
-        <p>Showcasing my work in computer vision, deep learning, and research</p>
-      </div>
-
-      <div class="container">
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All Projects</li>
-            <li data-filter=".filter-research">Research</li>
-            <li data-filter=".filter-app">Personal Projects</li>
-          </ul>
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-            
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-research">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/Microsoft.png" class="img-fluid" alt="MSR Project">
-                <div class="portfolio-info">
-                  <h4>Automated License Testing</h4>
-                  <p>Microsoft Research India - Driver License Testing System</p>
-                  <a href="assets/img/portfolio/Microsoft.png" title="MSR Project" data-gallery="portfolio-gallery" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-research">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/POPCat-work.jpg" class="img-fluid" alt="POPCat Project">
-                <div class="portfolio-info">
-                  <h4>POPCat Annotation System</h4>
-                  <p>Propagation of Particles for Complex Annotation Tasks</p>
-                  <a href="assets/img/portfolio/POPCat-work.jpg" title="POPCat Project" data-gallery="portfolio-gallery" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="popcat-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-research">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/RecipeDB.png" class="img-fluid" alt="RecipeDB Project">
-                <div class="portfolio-info">
-                  <h4>RecipeDB Research</h4>
-                  <p>Database for Recipe Analysis and Exploration</p>
-                  <a href="assets/img/portfolio/RecipeDB.png" title="RecipeDB Project" data-gallery="portfolio-gallery" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="recipedb-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/E-Yantra.png" class="img-fluid" alt="E-Yantra Project">
-                <div class="portfolio-info">
-                  <h4>Harvester Bot</h4>
-                  <p>Autonomous Harvesting Robot - E-Yantra Competition</p>
-                  <a href="assets/img/portfolio/E-Yantra.png" title="Harvester Bot" data-gallery="portfolio-gallery" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="eyantra-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/IIIT_Delhi_ALIVE_Projet_Perception.png" class="img-fluid" alt="ALIVE Project">
-                <div class="portfolio-info">
-                  <h4>ALIVE Perception System</h4>
-                  <p>Autonomous Vehicle Perception Pipeline</p>
-                  <a href="assets/img/portfolio/IIIT_Delhi_ALIVE_Projet_Perception.png" title="ALIVE Project" data-gallery="portfolio-gallery" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="alive-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/Dehazing-Miniproject.png" class="img-fluid" alt="Video Dehazing">
-                <div class="portfolio-info">
-                  <h4>Video Enhancement</h4>
-                  <p>Super-resolution of Underwater Images</p>
-                  <a href="assets/img/portfolio/Dehazing-Miniproject.png" title="Video Dehazing" data-gallery="portfolio-gallery" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="video_dehazing-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div>
-
-          </div>
+      <div class="job">
+        <div class="dates">Oct 2020 – Feb 2022<br> <span>Delhi, India</span></div>
+        <div>
+          <h3><a href="https://www.iiitd.ac.in/" target="_blank" rel="noopener">IIIT Delhi <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></h3>
+          <div class="position">Perception Research Engineer</div>
+          <p>I calibrated cameras and LiDAR sensors on an autonomous vehicle and deployed a real-time lane tracking system with ROS and C++.</p>
         </div>
       </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Get In Touch</h2>
-        <p>Let's connect and discuss exciting opportunities in AI and computer vision</p>
-      </div>
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-6">
-            <div class="info-wrap">
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-envelope flex-shrink-0"></i>
-                <div>
-                  <h3>Email Me</h3>
-                  <p>khannaaiig@gmail.com<br>d25khann@uwaterloo.ca</p>
-                </div>
-              </div>
-
-              <div class="social-links text-center mt-4">
-                <a href="https://github.com/dkhanna511" class="github"><i class="bi bi-github"></i></a>
-                <a href="https://scholar.google.ca/citations?hl=en&user=nOP9MUEAAAAJ" class="google-scholar"><i class="fas fa-graduation-cap"></i></a>
-                <a href="https://www.linkedin.com/in/dheeraj-khanna-05/" class="linkedin"><i class="bi bi-linkedin"></i></a>
-              </div>
-            </div>
-          </div>
+      <div class="job">
+        <div class="dates">Feb 2020 – Oct 2020<br> <span>India</span></div>
+        <div>
+          <h3><a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-india/" target="_blank" rel="noopener">Microsoft Research India <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></h3>
+          <div class="position">Research Intern</div>
+          <p>I led the deployment of automated driver testing in Bihar and helped scale the system to testing sites across more than ten cities.</p>
         </div>
       </div>
+      <details id="skills">
+        <summary><span>Toolkit</span><strong>Technical skills</strong><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <div class="abstract">
+          <p><b>Languages</b> · Python, C++, CUDA, SQL, Bash</p>
+          <p><b>Deep learning</b> · PyTorch, TorchScript, Transformers, state space models, GNNs, diffusion models</p>
+          <p><b>Vision</b> · OpenCV, tracking, SAM, YOLO, camera and LiDAR calibration, Kalman filters</p>
+          <p><b>Infrastructure and data</b> · Docker, ROS, Linux, Git, edge inference, NumPy, Pandas</p>
+        </div>
+      </details>
     </section>
 
+    <section id="contact">
+      <h2>Get in touch<span>.</span></h2>
+      <p>I’d love to hear what you’re working on in computer vision or robotics.</p>
+      <a class="email" href="mailto:khannaaiig@gmail.com">khannaaiig@gmail.com <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      <div class="links">
+        <a href="https://github.com/dkhanna511" target="_blank" rel="noopener">GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/dheeraj-khanna-05/" target="_blank" rel="noopener">LinkedIn <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="https://scholar.google.ca/citations?hl=en&amp;user=nOP9MUEAAAAJ" target="_blank" rel="noopener">Google Scholar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
   </main>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="./assets/js/main.js"></script>
-
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Dheeraj Khanna</span>
+    <a href="notebook/index.html" rel="nofollow"><i class="bi bi-lock" aria-hidden="true"></i>Vision Notebook</a>
+    <a href="#main">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+  </footer>
 </body>
 </html>
