@@ -8,7 +8,11 @@ body {margin:0;background:#f5f7f3}
 #gate h1 {font:normal clamp(2.6rem,4vw,3.45rem)/1.06 Georgia,serif;letter-spacing:-.05em;margin:20px 0}
 #gate p {color:#425952;margin:14px 0}
 #gate button,#lock-book {font:600 1rem/1.4 -apple-system,BlinkMacSystemFont,sans-serif;border:none;background:#115f50;color:white;padding:.75rem 1.25rem;border-radius:.5rem;cursor:pointer}
-#gate button {margin:10px 0}
+#gate form {display:grid;gap:12px;margin-top:1.6rem}
+#gate label {font-size:.96rem;font-weight:600}
+#gate input {font:inherit;color:inherit;min-width:0;width:100%;box-sizing:border-box;padding:.65rem .85rem;border:1px solid #91aca2;border-radius:.5rem;background:white}
+#gate :focus-visible {outline:3px solid #238676;outline-offset:3px}
+#gate button:disabled {opacity:.65;cursor:wait}
 #gate button:hover,#lock-book:hover {background:#0a463c}
 #gate #feedback {font-size:.93rem;min-height:3.2em;margin-bottom:0}
 #gate #feedback.error {color:#9b360f}
